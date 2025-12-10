@@ -1,12 +1,15 @@
 import { useState } from "react";
 
-export default function Login() {
+export default function StateLogin() {
   // const [enteredEmail, setEnteredEmail] = useState("");
   // const [enteredPassword, setEnteredPassword] = useState("");
   const [enteredValue, setEnteredValue] = useState({
     email: "",
     password: "",
   });
+
+  const emailIsInValid =
+    enteredValue.email && !enteredValue.email.includes("@");
 
   function handleSubmit(event) {
     event.preventDefault();
@@ -46,6 +49,9 @@ export default function Login() {
             onChange={(event) => handleInputChange("email", event)}
             value={enteredValue.email}
           />
+          <div className="control-error">
+            {emailIsInValid && <p>Please enter a valid email address.</p>}
+          </div>
         </div>
 
         <div className="control no-margin">
