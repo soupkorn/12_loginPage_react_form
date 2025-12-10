@@ -7,9 +7,12 @@ export default function StateLogin() {
     email: "",
     password: "",
   });
+  const [didEdit, setDidEdit] = useState({
+    email: false,
+    password: false,
+  });
 
-  const emailIsInValid =
-    enteredValue.email && !enteredValue.email.includes("@");
+  const emailIsInValid = didEdit.email && !enteredValue.email.includes("@");
 
   function handleSubmit(event) {
     event.preventDefault();
@@ -22,6 +25,17 @@ export default function StateLogin() {
     setEnteredValue((prevValue) => ({
       ...prevValue,
       [identifier]: event.target.value,
+    }));
+    setDidEdit((prevEdit) => ({
+      ...prevEdit,
+      [identifier]: false,
+    }));
+  }
+
+  function handleInputBlur(identifier) {
+    setDidEdit((prevEdit) => ({
+      ...prevEdit,
+      [identifier]: true,
     }));
   }
 
@@ -44,6 +58,7 @@ export default function StateLogin() {
             id="email"
             type="email"
             name="email"
+            onBlur={() => handleInputBlur("email")}
             // onChange={handleEmailChange}
             // value={enteredEmail}
             onChange={(event) => handleInputChange("email", event)}
@@ -60,6 +75,7 @@ export default function StateLogin() {
             id="password"
             type="password"
             name="password"
+            onBlur={() => handleInputBlur("password")}
             // onChange={handlePasswordChange}
             // value={enteredPassword}
             onChange={(event) => handleInputChange("password", event)}
@@ -69,7 +85,9 @@ export default function StateLogin() {
       </div>
 
       <p className="form-actions">
-        <button className="button button-flat">Reset</button>
+        <button type="reset" className="button button-flat">
+          Reset
+        </button>
         <button className="button">Login</button>
       </p>
     </form>
