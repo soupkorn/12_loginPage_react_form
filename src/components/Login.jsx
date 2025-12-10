@@ -1,6 +1,8 @@
+import { useState } from "react";
 import { useRef } from "react";
 
 export default function Login() {
+  const [emailIsInvalid, setEmailIsInvalid] = useState(false);
   const email = useRef();
   const password = useRef();
 
@@ -8,6 +10,16 @@ export default function Login() {
     event.preventDefault();
     console.log("Email: " + email.current.value);
     console.log("Password: " + password.current.value);
+
+    const enteredEmail = email.current.value;
+    if (!enteredEmail.includes("@")) {
+      setEmailIsInvalid(true);
+      return;
+    }
+
+    setEmailIsInvalid(false);
+
+    console.log("Sending HTTP request...");
   }
 
   return (
@@ -18,6 +30,9 @@ export default function Login() {
         <div className="control no-margin">
           <label htmlFor="email">Email</label>
           <input id="email" type="email" name="email" ref={email} />
+          <div className="control-error">
+            {emailIsInvalid && <p>Please enter a valid email address.</p>}
+          </div>
         </div>
 
         <div className="control no-margin">
