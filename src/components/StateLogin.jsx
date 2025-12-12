@@ -1,5 +1,6 @@
 import { useState } from "react";
 import Input from "./Input";
+import { isEmail, isNotEmpty, hasMinLength } from "../util/validation";
 
 export default function StateLogin() {
   // const [enteredEmail, setEnteredEmail] = useState("");
@@ -13,9 +14,12 @@ export default function StateLogin() {
     password: false,
   });
 
-  const emailIsInValid = didEdit.email && !enteredValue.email.includes("@");
+  const emailIsInValid =
+    didEdit.email &&
+    !isEmail(enteredValue.email) &&
+    !isNotEmpty(enteredValue.email);
   const passwordIsInvalid =
-    didEdit.password && enteredValue.password.trim().length < 6;
+    didEdit.password && hasMinLength(enteredValue.password, 6);
 
   function handleSubmit(event) {
     event.preventDefault();
